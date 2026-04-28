@@ -1,18 +1,16 @@
-import { supabase } from './supabaseClient'
+import { supabase } from './supabaseClient';
 
-export async function getFeaturedNovel() {
+export async function getNovels() {
   const { data, error } = await supabase
     .from('novels')
-    .select('id, title, slogan, short_intro, full_intro, cover_url, genre, author')
-    .order('featured_rank', { ascending: true })
-    .limit(1)
-    .maybeSingle()
+    .select('id, title, cover_url, description, author')
+    .order('id', { ascending: true });
 
   if (error) {
-    throw error
+    throw error;
   }
 
-  return data
+  return data ?? [];
 }
 
 export async function getNovelById(novelId) {

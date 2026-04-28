@@ -1,24 +1,24 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getFeaturedNovel } from '../lib/storyApi'
+import { getNovels } from '../lib/storyApi'
 
 export function HomePage() {
-  const [novel, setNovel] = useState(null)
+  const [novels, setNovels] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
   useEffect(() => {
-    async function loadFeaturedNovel() {
+    async function loadNovels() {
       try {
         setLoading(true)
-        const featuredNovel = await getFeaturedNovel()
+        const novelList = await getNovels()
 
-        if (!featuredNovel) {
+        if (!novelList.length) {
           setError('还没有可展示的小说，请先在 Supabase 中插入数据。')
           return
         }
 
-        setNovel(featuredNovel)
+        setNovels(novelList)
       } catch (requestError) {
         setError(requestError.message || '读取小说失败，请检查 Supabase 配置。')
       } finally {
@@ -26,7 +26,7 @@ export function HomePage() {
       }
     }
 
-    loadFeaturedNovel()
+    loadNovels()
   }, [])
 
   return (
@@ -39,7 +39,7 @@ export function HomePage() {
 
       <section className="novel-area">
         <div className="section-head">
-          <h2>本周主推</h2>
+          <h2>小说展区</h2>
           <p>点击卡片进入详情页</p>
         </div>
 
@@ -47,20 +47,20 @@ export function HomePage() {
 
         {!loading && error && <div className="state-card error">{error}</div>}
 
-        {!loading && !error && novel && (
-          <Link className="novel-card" to={`/novels/${novel.id}`}>
+        {!loading && !error && novels.map((novel) => (
+          <Link key={novel.id} className="novel-card" to={`/novels/${novel.id}`}>
             <div className="cover-wrap">
               <img src={novel.cover_url} alt={`${novel.title} 封面`} />
             </div>
             <div className="meta-wrap">
-              <p className="genre">{novel.genre}</p>
+              <p className="genre">互动小说</p>
               <h3>{novel.title}</h3>
               <p className="author">作者: {novel.author}</p>
-              <p className="intro">{novel.short_intro}</p>
+              <p className="intro">{novel.description}</p>
               <span className="cta">进入详情</span>
             </div>
           </Link>
-        )}
+        ))}
       </section>
     </main>
   )
