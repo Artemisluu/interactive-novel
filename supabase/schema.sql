@@ -1,4 +1,4 @@
-create table public.novels (
+create table if not exists public.novels (
   id bigserial not null,
   title text not null,
   author text not null,
@@ -7,7 +7,7 @@ create table public.novels (
   constraint novels_pkey primary key (id)
 ) TABLESPACE pg_default;
 
-create table public.scenes (
+create table if not exists public.scenes (
   id bigserial not null,
   title text not null,
   content text not null,

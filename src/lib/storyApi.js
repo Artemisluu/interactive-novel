@@ -18,25 +18,25 @@ export async function getNovelById(novelId) {
     .from('novels')
     .select('id, title, cover_url, description, author')
     .eq('id', novelId)
-    .single()
+    .single();
 
   if (error) {
-    throw error
+    throw error;
   }
 
-  return data
+  return data;
 }
 
 export async function getScenesByNovelId(novelId) {
   const { data, error } = await supabase
-    .from('story_scenes')
-    .select('id, scene_order, title, content')
+    .from('scenes')
+    .select('id, order_num, title, content')
     .eq('novel_id', novelId)
-    .order('scene_order', { ascending: true })
+    .order('order_num', { ascending: true });
 
   if (error) {
-    throw error
+    throw error;
   }
 
-  return data ?? []
+  return data ?? [];
 }

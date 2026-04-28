@@ -68,7 +68,7 @@ export function ReaderPage() {
   if (!scenes.length) {
     return (
       <main className="page page-reader">
-        <div className="state-card">该小说还没有场景内容，请先在 Supabase 插入 scenes。</div>
+        <div className="state-card">该小说还没有场景内容，请先在 Supabase 的 scenes 表中插入数据。</div>
         <Link to={`/novels/${novelId}`} className="link-btn">
           返回详情
         </Link>
@@ -91,7 +91,7 @@ export function ReaderPage() {
       {!isEndScreen && scene && (
         <article className="reader-card" key={scene.id}>
           <p className="scene-step">
-            第 {scene.scene_order} 页 / 共 {scenes.length} 页
+            第 {scene.order_num} 页 / 共 {scenes.length} 页
           </p>
           <h2>{scene.title}</h2>
           <p>{scene.content}</p>
