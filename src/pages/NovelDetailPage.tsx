@@ -1,28 +1,36 @@
-import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { getNovelById } from '../lib/storyApi'
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { getNovelById, type Novel } from '../lib/storyApi';
+
+function getErrorMessage(error: unknown, fallback: string): string {
+  if (error instanceof Error && error.message) {
+    return error.message;
+  }
+
+  return fallback;
+}
 
 export function NovelDetailPage() {
-  const { novelId } = useParams()
-  const [novel, setNovel] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const { novelId } = useParams();
+  const [novel, setNovel] = useState<Novel | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     async function loadNovel() {
       try {
-        setLoading(true)
-        const novelData = await getNovelById(novelId)
-        setNovel(novelData)
+        setLoading(true);
+        const novelData = await getNovelById(novelId);
+        setNovel(novelData);
       } catch (requestError) {
-        setError(requestError.message || '读取详情失败，请稍后再试。')
+        setError(getErrorMessage(requestError, '读取详情失败，请稍后再试。'));
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
     }
 
-    loadNovel()
-  }, [novelId])
+    void loadNovel();
+  }, [novelId]);
 
   return (
     <main className="page page-detail">
@@ -54,5 +62,5 @@ export function NovelDetailPage() {
         </article>
       )}
     </main>
-  )
+  );
 }

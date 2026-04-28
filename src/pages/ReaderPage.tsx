@@ -1,49 +1,57 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { getNovelById, getScenesByNovelId } from '../lib/storyApi'
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { getNovelById, getScenesByNovelId, type Novel, type Scene } from '../lib/storyApi';
+
+function getErrorMessage(error: unknown, fallback: string): string {
+  if (error instanceof Error && error.message) {
+    return error.message;
+  }
+
+  return fallback;
+}
 
 export function ReaderPage() {
-  const { novelId } = useParams()
-  const [novel, setNovel] = useState(null)
-  const [scenes, setScenes] = useState([])
-  const [sceneIndex, setSceneIndex] = useState(0)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const { novelId } = useParams();
+  const [novel, setNovel] = useState<Novel | null>(null);
+  const [scenes, setScenes] = useState<Scene[]>([]);
+  const [sceneIndex, setSceneIndex] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     async function loadReaderData() {
       try {
-        setLoading(true)
+        setLoading(true);
         const [novelData, sceneList] = await Promise.all([
           getNovelById(novelId),
           getScenesByNovelId(novelId),
-        ])
+        ]);
 
-        setNovel(novelData)
-        setScenes(sceneList)
+        setNovel(novelData);
+        setScenes(sceneList);
       } catch (requestError) {
-        setError(requestError.message || '读取阅读内容失败。')
+        setError(getErrorMessage(requestError, '读取阅读内容失败。'));
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
     }
 
-    loadReaderData()
-  }, [novelId])
+    void loadReaderData();
+  }, [novelId]);
 
   const isEndScreen = useMemo(
     () => scenes.length > 0 && sceneIndex >= scenes.length,
     [sceneIndex, scenes.length],
-  )
+  );
 
-  const scene = scenes[sceneIndex]
+  const scene = scenes[sceneIndex];
 
   function goPrev() {
-    setSceneIndex((prev) => Math.max(0, prev - 1))
+    setSceneIndex((prev) => Math.max(0, prev - 1));
   }
 
   function goNext() {
-    setSceneIndex((prev) => prev + 1)
+    setSceneIndex((prev) => prev + 1);
   }
 
   if (loading) {
@@ -51,7 +59,7 @@ export function ReaderPage() {
       <main className="page page-reader">
         <div className="state-card">正在打开阅读器...</div>
       </main>
-    )
+    );
   }
 
   if (error) {
@@ -62,7 +70,7 @@ export function ReaderPage() {
           返回首页
         </Link>
       </main>
-    )
+    );
   }
 
   if (!scenes.length) {
@@ -73,7 +81,7 @@ export function ReaderPage() {
           返回详情
         </Link>
       </main>
-    )
+    );
   }
 
   return (
@@ -132,5 +140,5 @@ export function ReaderPage() {
         </button>
       </footer>
     </main>
-  )
+  );
 }

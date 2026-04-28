@@ -1,6 +1,6 @@
 # EchoHarbor 互动小说平台
 
-一个基于 React + Supabase 的三页互动小说站点，包含:
+一个基于 React + TypeScript + Supabase 的三页互动小说站点，包含:
 
 - 首页: 产品名、slogan、小说展示卡片
 - 小说详情页: 封面、完整简介、开始阅读按钮
@@ -33,6 +33,12 @@ VITE_SUPABASE_ANON_KEY=your-anon-key
 
 ```bash
 npm run dev
+```
+
+如需单独检查类型:
+
+```bash
+npm run typecheck
 ```
 
 默认路由:

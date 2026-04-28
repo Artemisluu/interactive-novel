@@ -1,33 +1,41 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { getNovels } from '../lib/storyApi'
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { getNovels, type Novel } from '../lib/storyApi';
+
+function getErrorMessage(error: unknown, fallback: string): string {
+  if (error instanceof Error && error.message) {
+    return error.message;
+  }
+
+  return fallback;
+}
 
 export function HomePage() {
-  const [novels, setNovels] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [novels, setNovels] = useState<Novel[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     async function loadNovels() {
       try {
-        setLoading(true)
-        const novelList = await getNovels()
+        setLoading(true);
+        const novelList = await getNovels();
 
         if (!novelList.length) {
-          setError('还没有可展示的小说，请先在 Supabase 中插入数据。')
-          return
+          setError('还没有可展示的小说，请先在 Supabase 中插入数据。');
+          return;
         }
 
-        setNovels(novelList)
+        setNovels(novelList);
       } catch (requestError) {
-        setError(requestError.message || '读取小说失败，请检查 Supabase 配置。')
+        setError(getErrorMessage(requestError, '读取小说失败，请检查 Supabase 配置。'));
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
     }
 
-    loadNovels()
-  }, [])
+    void loadNovels();
+  }, []);
 
   return (
     <main className="page page-home">
@@ -63,5 +71,5 @@ export function HomePage() {
         ))}
       </section>
     </main>
-  )
+  );
 }
