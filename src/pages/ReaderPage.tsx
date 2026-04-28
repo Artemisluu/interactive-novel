@@ -1,6 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getNovelById, getScenesByNovelId, type Novel, type Scene } from '../lib/storyApi';
+import {
+  errorStateCard,
+  ghostButton,
+  kickerText,
+  linkButton,
+  pageShell,
+  primaryButton,
+  subtleGlassPanel,
+  stateCard,
+} from '../lib/ui';
 
 function getErrorMessage(error: unknown, fallback: string): string {
   if (error instanceof Error && error.message) {
@@ -56,17 +66,17 @@ export function ReaderPage() {
 
   if (loading) {
     return (
-      <main className="page page-reader">
-        <div className="state-card">正在打开阅读器...</div>
+      <main className={pageShell}>
+        <div className={stateCard}>正在打开阅读器...</div>
       </main>
     );
   }
 
   if (error) {
     return (
-      <main className="page page-reader">
-        <div className="state-card error">{error}</div>
-        <Link to="/" className="link-btn">
+      <main className={`${pageShell} space-y-4`}>
+        <div className={errorStateCard}>{error}</div>
+        <Link to="/" className={linkButton}>
           返回首页
         </Link>
       </main>
@@ -75,9 +85,9 @@ export function ReaderPage() {
 
   if (!scenes.length) {
     return (
-      <main className="page page-reader">
-        <div className="state-card">该小说还没有场景内容，请先在 Supabase 的 scenes 表中插入数据。</div>
-        <Link to={`/novels/${novelId}`} className="link-btn">
+      <main className={`${pageShell} space-y-4`}>
+        <div className={stateCard}>该小说还没有场景内容，请先在 Supabase 的 scenes 表中插入数据。</div>
+        <Link to={`/novels/${novelId}`} className={linkButton}>
           返回详情
         </Link>
       </main>
@@ -85,34 +95,40 @@ export function ReaderPage() {
   }
 
   return (
-    <main className="page page-reader">
-      <header className="reader-head">
+    <main className={pageShell}>
+      <header className="mb-4 flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
         <div>
-          <p className="kicker">正在阅读</p>
-          <h1>{novel?.title}</h1>
+          <p className={kickerText}>正在阅读</p>
+          <h1 className="font-display text-[clamp(1.9rem,4vw,2.7rem)] tracking-[0.03em] text-white">
+            {novel?.title}
+          </h1>
         </div>
-        <Link to={`/novels/${novelId}`} className="link-btn">
+        <Link to={`/novels/${novelId}`} className={linkButton}>
           回到详情
         </Link>
       </header>
 
       {!isEndScreen && scene && (
-        <article className="reader-card" key={scene.id}>
-          <p className="scene-step">
+        <article className={`${subtleGlassPanel} animate-in fade-in slide-in-from-bottom-2 rounded-2xl p-5`} key={scene.id}>
+          <p className="text-sm text-[#9a9aa2]">
             第 {scene.order_num} 页 / 共 {scenes.length} 页
           </p>
-          <h2>{scene.title}</h2>
-          <p>{scene.content}</p>
+          <h2 className="mt-2 font-display text-[clamp(1.55rem,3.2vw,2rem)] tracking-[0.03em] text-white">
+            {scene.title}
+          </h2>
+          <p className="mt-2 whitespace-pre-wrap leading-[1.9] text-[#e2e2e5]">{scene.content}</p>
         </article>
       )}
 
       {isEndScreen && (
-        <section className="end-screen">
-          <h2>故事已结束</h2>
-          <p>港口的雾散去后，你也成为了故事的一部分。</p>
+        <section className={`${subtleGlassPanel} rounded-2xl p-5`}>
+          <h2 className="font-display text-[clamp(1.55rem,3.2vw,2rem)] tracking-[0.03em] text-white">故事已结束</h2>
+          <p className="mt-2 whitespace-pre-wrap leading-[1.9] text-[#e2e2e5]">
+            港口的雾散去后，你也成为了故事的一部分。
+          </p>
           <button
             type="button"
-            className="primary-btn"
+            className={`${primaryButton} mt-5 w-full sm:w-auto`}
             onClick={() => setSceneIndex(0)}
           >
             从头再读
@@ -120,10 +136,10 @@ export function ReaderPage() {
         </section>
       )}
 
-      <footer className="reader-actions">
+      <footer className="mt-4 flex flex-col gap-3 sm:flex-row sm:justify-between">
         <button
           type="button"
-          className="ghost-btn"
+          className={`${ghostButton} w-full sm:w-auto`}
           onClick={goPrev}
           disabled={sceneIndex === 0}
         >
@@ -132,7 +148,7 @@ export function ReaderPage() {
 
         <button
           type="button"
-          className="primary-btn"
+          className={`${primaryButton} w-full sm:w-auto`}
           onClick={goNext}
           disabled={isEndScreen}
         >
