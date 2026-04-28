@@ -3,7 +3,7 @@ import { supabase } from './supabaseClient';
 export interface Novel {
   id: number;
   title: string;
-  cover_url: string;
+  cover_url: string | null;
   description: string;
   author: string;
 }
