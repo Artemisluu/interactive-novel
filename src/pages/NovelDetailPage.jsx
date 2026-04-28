@@ -42,11 +42,10 @@ export function NovelDetailPage() {
           </div>
 
           <section className="detail-body">
-            <p className="genre">{novel.genre}</p>
+            <p className="genre">互动小说</p>
             <h1>{novel.title}</h1>
-            <p className="slogan">{novel.slogan}</p>
             <p className="author">作者: {novel.author}</p>
-            <p className="full-intro">{novel.full_intro}</p>
+            <p className="full-intro">{novel.description}</p>
 
             <Link to={`/reader/${novel.id}`} className="primary-btn">
               开始阅读

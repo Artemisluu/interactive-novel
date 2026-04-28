@@ -16,7 +16,7 @@ export async function getNovels() {
 export async function getNovelById(novelId) {
   const { data, error } = await supabase
     .from('novels')
-    .select('id, title, slogan, short_intro, full_intro, cover_url, genre, author')
+    .select('id, title, cover_url, description, author')
     .eq('id', novelId)
     .single()
 
